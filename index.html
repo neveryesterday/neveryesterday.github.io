@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Never Yesterday</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #a0a0a0;
+            --accent-color: #ffffff;
+            --muted-color: #1a1a1a;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --transition: all 0.4s cubic-bezier(0.25, 0.1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Layout --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--muted-color);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-weight: 300;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-color);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .hamburger div {
+            width: 20px;
+            height: 1px;
+            background: var(--text-color);
+        }
+
+        /* --- Banner --- */
+        .banner {
+            margin-top: 70px;
+            padding: 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--muted-color);
+        }
+
+        /* --- Page Structure --- */
+        .page-content {
+            display: none;
+            padding: 40px 10%;
+            min-height: 100vh;
+            max-width: 100%;
+            margin: 0 auto;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Gallery --- */
+        .gallery {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 80px;
+            padding: 40px 0;
+        }
+
+        .media-module {
+            width: 60%;
+            max-width: 400px;
+            aspect-ratio: 9 / 16;
+            background: var(--muted-color);
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- Info Page --- */
+        .info-content {
+            font-size: 0.8rem;
+            max-width: 600px;
+            margin: 100px auto;
+            text-align: center;
+            color: rgba(64, 64, 64, 1);
+        }
+
+        /* --- Navigation Footer --- */
+        .page-nav-footer {
+            margin-top: 100px;
+            padding-bottom: 50px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--muted-color);
+        }
+
+        .page-nav-footer a {
+            margin: 0 10px;
+            color: var(--muted-color);
+            text-decoration: none;
+        }
+
+        /* --- Audio Toggle --- */
+        .audio-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: var(--muted-color);
+            border: 1px solid #333;
+            color: var(--text-color);
+            padding: 10px 15px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .audio-toggle:hover {
+            background: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-color);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                transition: 0.4s;
+                padding: 20px;
+            }
+
+            nav ul.open {
+                left: 0;
+            }
+
+            .media-module {
+                width: 90%;
+            }
+
+            .gallery {
+                gap: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo" onclick="navigateTo('home')">NEVER YESTERDAY</a>
+        <nav>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div><div></div><div></div>
+            </div>
+            <ul id="nav-links">
+                <li><a href="javascript:void(0)" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a></li>
+                <li><a href="javascript:void(0)" onclick="navigateTo('info')">Info</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="banner">musician | digital media creator</div>
+
+    <main id="content-area">
+        <!-- Home Page -->
+        <section id="home" class="page-content active">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)">
+                    <video loop playsinline src="assets/home_video.mp4"></video>
+                </div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Page 1 -->
+        <section id="page1" class="page-content">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p1_1.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p1_2.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p1_3.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p1_4.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p1_5.mp4"></video></div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Page 2 -->
+        <section id="page2" class="page-content">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p2_1.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p2_2.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p2_3.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p2_4.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p2_5.mp4"></video></div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Page 3 -->
+        <section id="page3" class="page-content">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p3_1.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p3_2.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p3_3.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p3_4.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p3_5.mp4"></video></div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Page 4 -->
+        <section id="page4" class="page-content">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p4_1.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p4_2.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p4_3.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p4_4.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p4_5.mp4"></video></div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Page 5 -->
+        <section id="page5" class="page-content">
+            <div class="gallery">
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p5_1.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p5_2.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p5_3.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p5_4.mp4"></video></div>
+                <div class="media-module" onclick="togglePlay(this)"><video loop playsinline src="assets/p5_5.mp4"></video></div>
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+
+        <!-- Info Page -->
+        <section id="info" class="page-content">
+            <div class="info-content">
+                ◈ ◈ ◈ find me on instagram (dragonflyr) and spotify (never yesterday) ◈ ◈ ◈ music tools used: ableton live, native instruments plugins, arturia plugins, spitfire audio plugins, izotope ozone, akai midi controllers, arturia midi controllers, suno ◈ ◈ ◈ art/video tools used: davinci resolve, comfyui, stability matrix ◈ ◈ ◈ thanks for visiting
+            </div>
+            <div class="page-nav-footer">
+                <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page1')">Page 1</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page2')">Page 2</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page3')">Page 3</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page4')">Page 4</a>
+                <a href="javascript:void(0)" onclick="navigateTo('page5')">Page 5</a>
+                <a href="javascript:void(0)" onclick="navigateTo('info')">Info</a>
+            </div>
+        </section>
+    </main>
+
+    <button class="audio-toggle" id="audioBtn" onclick="toggleGlobalMute()">Sound: ON</button>
+
+    <script>
+        let isMuted = false;
+        const audioBtn = document.getElementById('audioBtn');
+
+        // Page Navigation System
+        function navigateTo(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            // Stop all videos when navigating
+            document.querySelectorAll('video').forEach(v => {
+                v.pause();
+                v.muted = true;
+            });
+
+            // Close mobile menu
+            document.getElementById('nav-links').classList.remove('open');
+        }
+
+        // Mobile Menu
+        function toggleMenu() {
+            document.getElementById('nav-links').classList.toggle('open');
+        }
+
+        // Audio Logic
+        function toggleGlobalMute() {
+            isMuted = !isMuted;
+            audioBtn.innerText = isMuted ? "Sound: OFF" : "Sound: ON";
+            
+            document.querySelectorAll('video').forEach(v => {
+                v.muted = isMuted;
+            });
+        }
+
+        // Video Playback Logic
+        function togglePlay(module) {
+            const video = module.querySelector('video');
+            if (video.paused) {
+                video.play();
+                video.muted = isMuted;
+            } else {
+                video.pause();
+            }
+        }
+
+        // Intersection Observer to handle auto-play/pause based on scroll
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target.querySelector('video');
+                if (!video) return;
+
+                if (entry.isIntersecting) {
+                    // Play if not muted globally
+                    video.play().catch(e => console.log("Autoplay blocked until interaction"));
+                    video.muted = isMuted;
+                } else {
+                    video.pause();
+                    video.muted = true; // Always mute when off-screen
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.media-module').forEach(module => {
+            observer.observe(module);
+        });
+
+        // Ensure smooth scroll behavior
+        document.querySelectorAll('a[href^="javascript:void(0)"]').forEach(anchor => {
+            anchor.style.cursor = 'pointer';
+        });
+    </script>
+</body>
+</html>
